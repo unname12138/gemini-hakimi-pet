@@ -1,0 +1,28 @@
+{
+  "name": "gemini-hakimi-pet",
+  "version": "2.0.0",
+  "description": "Gemini 哈吉咪桌面虚拟伴侣 — Electron 透明桌宠 + 120帧连贯透明WebP动画 + 官方 Antigravity CLI (agy) / Gemini API 多模态对话与屏幕感知",
+  "main": "src/main/main.js",
+  "license": "MIT",
+  "author": "unname12138",
+  "keywords": [
+    "electron",
+    "desktop-pet",
+    "gemini",
+    "antigravity",
+    "ai-companion",
+    "hakimi",
+    "webp-spritesheet"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "download-actions": "node scripts/download-aboutme-core.js",
+    "download-actions:all": "node scripts/download-aboutme-core.js --all",
+    "process-sprites": "node scripts/process-sprites.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "sharp": "^0.33.5"
+  }
+}

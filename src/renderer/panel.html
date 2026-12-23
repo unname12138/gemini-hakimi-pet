@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>哈吉咪 2.0 · 赛博伴侣控制台</title>
+  <link rel="stylesheet" href="./panel.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="titlebar">
+      <div class="brand">
+        <span class="brand-star">✦</span>
+        <span class="brand-title" id="header-title">哈吉咪 2.0 · Gemini 活人伴侣</span>
+      </div>
+      <div class="conn-pill" id="agy-badge">⏳ 检测 agy CLI…</div>
+      <button class="close-btn" id="btn-close" title="关闭窗口">✕</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="chat">💬 对话与记忆</button>
+      <button class="tab-btn" data-tab="actions">🎭 动作剧场</button>
+      <button class="tab-btn" data-tab="brain">🤖 大脑与偷看</button>
+      <button class="tab-btn" data-tab="moyu">⏰ 摸鱼与系统</button>
+    </nav>
+
+    <main class="content">
+      <!-- Tab 1: 对话记录 & 长期记忆 -->
+      <section class="tab-panel active" id="tab-chat">
+        <div class="chat-toolbar">
+          <div class="chat-hint">快捷直聊：<code>Alt+Shift+G</code> 或双击桌宠</div>
+          <div class="toolbar-actions">
+            <button class="btn-outline sm" id="btn-peek-now">👀 偷看屏幕吐槽</button>
+            <button class="btn-outline sm" id="btn-reset-chat">🔄 新开上下文</button>
+          </div>
+        </div>
+
+        <div id="chat-feed" class="chat-feed"></div>
+
+        <div class="chat-composer">
+          <button class="icon-toggle" id="panel-peek-toggle" title="附带当前屏幕截图一起聊">👀</button>
+          <input id="panel-chat-input" type="text" placeholder="在这里跟哈吉咪畅聊… (Enter发送)" />
+          <button class="btn-primary" id="btn-panel-send">发送</button>
+        </div>
+
+        <div class="card memory-card">
+          <div class="card-head">
+            <h3>🧠 长期记忆（她记住的关于你的事）</h3>
+            <span class="sub-badge" id="mem-count">0 条</span>
+          </div>
+          <div id="memory-list" class="memory-list"></div>
+          <div class="mem-add-row">
+            <input id="input-new-mem" type="text" maxlength="100" placeholder="手动教她记住一件事（如：我最喜欢喝生椰拿铁）" />
+            <button class="btn-outline sm" id="btn-add-mem">+ 记住</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: 100 动作剧场 & 双形态 -->
+      <section class="tab-panel" id="tab-actions">
+        <div class="card form-hero">
+          <div class="avatar-preview">
+            <img id="form-preview-img" alt="哈吉咪" />
+          </div>
+          <div class="form-hero-right">
+            <h3>双形态实时切换</h3>
+            <p class="muted-sm">平时用 120 帧透明 WebP 连贯小猫猫，随时可切星穹少女大猫猫</p>
+            <div class="form-switch-group">
+              <button class="form-chip active" id="chip-motion">🐱 120帧小猫猫</button>
+              <button class="form-chip" id="chip-big">✨ 星穹大猫猫</button>
+            </div>
+            <div class="sliders-inline">
+              <label>大小 <b id="lbl-scale">100%</b>
+                <input type="range" id="range-scale" min="0.7" max="1.4" step="0.05" value="1.0" />
+              </label>
+              <label>帧率 <b id="lbl-fps">12 FPS</b>
+                <input type="range" id="range-fps" min="6" max="24" step="1" value="12" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card actions-card">
+          <div class="card-head">
+            <h3>🎬 Gemini 100 动作剧场 <span class="sub-badge" id="cache-progress">32 / 100 已缓存</span></h3>
+            <button class="btn-outline sm" id="btn-download-all">⬇️ 缓存全部动作</button>
+          </div>
+          <div id="cat-pills" class="cat-pills"></div>
+          <div id="action-grid" class="action-grid"></div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Gemini 大脑 & 偷看设置 -->
+      <section class="tab-panel" id="tab-brain">
+        <div class="card">
+          <h3>🤖 Gemini 接入通道</h3>
+          <div class="field-row">
+            <label>驱动方式</label>
+            <select id="sel-provider">
+              <option value="agy">官方 Antigravity CLI (agy · 直连你的 Ultra 权益)</option>
+              <option value="gemini_api">Google AI Studio 官方 API Key</option>
+              <option value="openai_compat">OpenAI 兼容中转接口</option>
+            </select>
+          </div>
+
+          <!-- agy 模式设置 -->
+          <div id="cfg-agy" class="provider-block">
+            <div class="field-row">
+              <label>选择模型（推荐 Hydrogen Low 极速响应）</label>
+              <select id="sel-agy-model">
+                <option value="gemini-4-hydrogen-low">Gemini 4 Hydrogen (Low · 极速闲聊推荐)</option>
+                <option value="gemini-4-hydrogen-medium">Gemini 4 Hydrogen (Medium · 均衡)</option>
+                <option value="gemini-4-carbon-low">Gemini 4 Carbon (Low · 聪明快速)</option>
+                <option value="gemini-4-carbon-medium">Gemini 4 Carbon (Medium · 进阶)</option>
+                <option value="gemini-4-neon-low">Gemini 4 Neon (Low · 旗舰敏捷)</option>
+                <option value="gemini-4-neon-high">Gemini 4 Neon (High · 旗舰深度)</option>
+              </select>
+            </div>
+            <div class="status-box" id="agy-detail-box">正在检测本地 agy CLI 登录态…</div>
+          </div>
+
+          <!-- AI Studio 模式设置 -->
+          <div id="cfg-gemini" class="provider-block hidden">
+            <div class="field-row">
+              <label>Gemini API Key</label>
+              <input type="password" id="input-gemini-key" placeholder="AIza..." />
+            </div>
+            <div class="field-row">
+              <label>模型 ID</label>
+              <input type="text" id="input-gemini-model" value="gemini-2.5-flash" />
+            </div>
+          </div>
+
+          <!-- OpenAI 兼容模式设置 -->
+          <div id="cfg-openai" class="provider-block hidden">
+            <div class="field-row">
+              <label>Base URL</label>
+              <input type="text" id="input-openai-url" placeholder="https://api.example.com/v1" />
+            </div>
+            <div class="field-row">
+              <label>API Key</label>
+              <input type="password" id="input-openai-key" placeholder="sk-..." />
+            </div>
+            <div class="field-row">
+              <label>模型名称</label>
+              <input type="text" id="input-openai-model" placeholder="gemini-2.5-flash" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🎭 性格与人设调教</h3>
+          <div class="field-row">
+            <label>宠物昵称</label>
+            <input type="text" id="input-name" maxlength="14" value="哈吉咪" />
+          </div>
+          <textarea id="input-persona" rows="4" placeholder="描述你想要的哈吉咪性格与说话风格…"></textarea>
+        </div>
+
+        <div class="card toggles">
+          <h3>👀 活人感与屏幕视觉感知</h3>
+          <label class="toggle-item">
+            <span>👀 定时偷看我的屏幕并主动吐槽（打字忙正事时自动避让）</span>
+            <input type="checkbox" id="chk-auto-peek" />
+          </label>
+          <div class="field-row">
+            <label>自动偷看间隔（分钟）</label>
+            <input type="number" id="input-peek-min" min="2" max="60" value="8" />
+          </div>
+          <label class="toggle-item">
+            <span>💭 显示半透明「内心小剧场 OS」浮标</span>
+            <input type="checkbox" id="chk-thought" />
+          </label>
+          <label class="toggle-item">
+            <span>🐾 空闲时自主活人微行为（伸懒腰、偷吃零食、跳舞、打瞌睡）</span>
+            <input type="checkbox" id="chk-auto-life" />
+          </label>
+          <label class="toggle-item">
+            <span>🚶 任务栏脚步同步散步</span>
+            <input type="checkbox" id="chk-patrol" />
+          </label>
+          <label class="toggle-item">
+            <span>⌨️ 敲键盘时自动陪你写代码/拍桌（仅检测节奏，绝不记录内容）</span>
+            <input type="checkbox" id="chk-keyboard" />
+          </label>
+          <label class="toggle-item">
+            <span>🪂 拖拽松手后重力落回任务栏并缓冲下蹲</span>
+            <input type="checkbox" id="chk-gravity" />
+          </label>
+          <label class="toggle-item">
+            <span>🔔 轻脆互动拟声提示音（无语音播报）</span>
+            <input type="checkbox" id="chk-sound" />
+          </label>
+        </div>
+
+        <div class="save-row">
+          <button class="btn-primary wide" id="btn-save-brain">💾 保存大脑与行为设置</button>
+          <span id="brain-saved-tip" class="saved-tip"></span>
+        </div>
+      </section>
+
+      <!-- Tab 4: 摸鱼助手 & 系统 -->
+      <section class="tab-panel" id="tab-moyu">
+        <div class="countdown-card">
+          <div class="cd-subtitle" id="cd-subtitle">距离 18:00 准点起驾下班还有</div>
+          <div class="cd-clock" id="cd-clock">00:00:00</div>
+          <div class="cd-progress-head">
+            <span id="cd-start-label">09:00</span>
+            <span id="cd-percent">今日打工进度 0%</span>
+            <span id="cd-end-label">18:00</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="cd-bar"></div></div>
+          <div class="weekend-tip" id="weekend-tip"></div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-box"><b id="stat-chats">0</b><span>💬 累计聊天</span></div>
+          <div class="metric-box"><b id="stat-keys">0</b><span>⌨️ 今日敲键</span></div>
+          <div class="metric-box"><b id="stat-mins">0m</b><span>🌟 陪伴时长</span></div>
+        </div>
+
+        <div class="card">
+          <h3>⏰ 上下班与健康提醒</h3>
+          <div class="field-row">
+            <label>上班 / 下班时间</label>
+            <div class="time-pair">
+              <input type="time" id="input-work-start" value="09:00" />
+              <span>至</span>
+              <input type="time" id="input-work-end" value="18:00" />
+            </div>
+          </div>
+          <div class="field-row">
+            <label>喝水提醒间隔（分钟）</label>
+            <input type="number" id="input-water-min" min="10" max="180" value="45" />
+          </div>
+          <label class="toggle-item">
+            <span>💧 开启喝水提醒</span>
+            <input type="checkbox" id="chk-water" />
+          </label>
+          <label class="toggle-item">
+            <span>📌 桌宠始终置顶</span>
+            <input type="checkbox" id="chk-top" />
+          </label>
+          <label class="toggle-item">
+            <span>🚀 开机自动启动哈吉咪</span>
+            <input type="checkbox" id="chk-autolaunch" />
+          </label>
+          <div class="save-row">
+            <button class="btn-primary wide" id="btn-save-moyu">💾 保存时间与系统设置</button>
+            <span id="moyu-saved-tip" class="saved-tip"></span>
+          </div>
+        </div>
+
+        <div class="card credit-card">
+          <div class="shortcut-line">
+            <span>快捷直聊：<code>Alt + Shift + G</code></span>
+            <span>老板键隐身：<code>Ctrl + Shift + H</code></span>
+          </div>
+          <div class="credit-text">
+            120 帧 Gemini 动作包源自开源项目 <b>hunmer/aboutme-pets</b>（立绘来源 <b>lokicorvus/crosspet</b>），遵循 CC BY-NC-SA 4.0 协议，仅供个人非商用。
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# 依赖与构建产物
+node_modules/
+dist/
+out/
+*.log
+
+# 运行时临时文件与隐私截屏（严禁提交！）
+runtime/
+
+# 原始未抠图绿幕图与体积庞大的第三方动作包（请用 npm run download-actions 自动拉取）
+assets/raw/
+assets/aboutme-gemini/spritesheet/
+assets/aboutme-gemini/audio/
+
+# 用户本地自定义换肤图片（保留 README.txt）
+skins/small/*
+skins/big/*
+!skins/README.txt
+
+# 系统垃圾文件
+.DS_Store
+Thumbs.db
+desktop.ini

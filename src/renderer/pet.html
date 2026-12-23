@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title></title>
+  <link rel="stylesheet" href="./pet.css" />
+</head>
+<body>
+  <div id="stage" class="stage form-motion">
+    <!-- 特效粒子层 -->
+    <div id="fx-layer" class="fx-layer"></div>
+
+    <!-- 宠物渲染舞台（双形态：120帧 Canvas 连贯动图 / 星穹大猫猫） -->
+    <div id="pet-wrapper" class="pet-wrapper state-idle">
+      <div id="pet-tilt" class="pet-tilt">
+        <div id="pet-flip" class="pet-flip">
+          <div id="pet-motion" class="pet-motion">
+            <canvas id="sprite-canvas" class="sprite-canvas"></canvas>
+            <img id="big-img" class="big-img hidden" alt="大猫猫哈吉咪" draggable="false" />
+          </div>
+        </div>
+      </div>
+      <div id="ground-shadow" class="ground-shadow"></div>
+    </div>
+
+    <!-- 底部极简悬浮直聊框（按 Alt+Shift+G 或点 💬 呼出） -->
+    <div id="quick-chat" class="quick-chat hidden interactive">
+      <button id="qc-peek-toggle" class="qc-icon-btn" title="附带当前屏幕截图一起发给哈吉咪">👀</button>
+      <input
+        id="qc-input"
+        type="text"
+        maxlength="400"
+        placeholder="跟哈吉咪说点啥… (Enter发送)"
+        autocomplete="off"
+      />
+      <button id="qc-send" class="qc-send-btn" title="发送">➤</button>
+      <button id="qc-close" class="qc-close-btn" title="收起 (Esc)">✕</button>
+    </div>
+
+    <!-- 极简悬停操作浮条 -->
+    <div id="hover-dock" class="hover-dock interactive">
+      <button class="dock-btn accent" id="btn-chat" title="和哈吉咪聊两句 (Alt+Shift+G)">💬</button>
+      <button class="dock-btn" id="btn-peek" title="偷看我屏幕并锐评！">👀</button>
+      <button class="dock-btn" id="btn-random-act" title="随机表演一个新动作！">🎭</button>
+      <button class="dock-btn" id="btn-switch-form" title="切换星穹大猫猫 / 120帧小猫猫">✨</button>
+      <button class="dock-btn" id="btn-open-panel" title="聊天记录 / 记忆 / 100动作剧场">🧠</button>
+      <button class="dock-btn" id="btn-boss-hide" title="老板键隐藏 (Ctrl+Shift+H)">🙈</button>
+    </div>
+  </div>
+
+  <!-- 大猫猫模式像素穿透检测用隐藏 Canvas -->
+  <canvas id="big-hit-canvas" class="hit-canvas"></canvas>
+
+  <script src="./sprite-engine.js"></script>
+  <script src="./pet.js"></script>
+</body>
+</html>

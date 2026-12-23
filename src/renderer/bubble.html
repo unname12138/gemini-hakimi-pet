@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title></title>
+  <link rel="stylesheet" href="./bubble.css" />
+</head>
+<body>
+  <div id="bubble-root" class="bubble-root side-above tail-bottom">
+    <div id="thought-bubble" class="thought-bubble hidden">
+      <span class="thought-icon">💭</span>
+      <span id="thought-text"></span>
+    </div>
+
+    <div id="bubble" class="bubble hidden interactive" role="status">
+      <button id="bubble-close" class="bubble-close" title="关闭气泡">×</button>
+      <div id="bubble-text" class="bubble-text"></div>
+      <div id="bubble-actions" class="bubble-actions hidden"></div>
+      <div class="bubble-tail"></div>
+    </div>
+  </div>
+
+  <script src="./bubble.js"></script>
+</body>
+</html>

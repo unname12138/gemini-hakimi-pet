@@ -1,0 +1,5 @@
+Gemini 动作包动画素材来源于开源仓库：
+- 动画序列生成与整理：hunmer/aboutme-pets (https://github.com/hunmer/aboutme-pets)
+- 角色基础立绘来源：lokicorvus/crosspet (https://github.com/lokicorvus/crosspet)
+
+本目录内角色动作素材遵循 CC BY-NC-SA 4.0 许可协议（署名-非商业性使用-相同方式共享），仅限个人非商业使用。

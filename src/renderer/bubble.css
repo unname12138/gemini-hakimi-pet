@@ -1,0 +1,218 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", sans-serif;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 外层容器：留出 14px 安全内边距，确保阴影与四向旋转尾巴绝不被窗口边缘裁切 */
+.bubble-root {
+  padding: 14px;
+  width: max-content;
+  max-width: 348px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.bubble-root.side-below {
+  flex-direction: column-reverse;
+}
+
+/* 内心独白浮标（支持最多 2 行以上自然换行，不截断省略号） */
+.thought-bubble {
+  position: relative;
+  max-width: 310px;
+  padding: 5px 12px;
+  border-radius: 14px;
+  background: rgba(24, 18, 52, 0.86);
+  border: 1px dashed rgba(210, 184, 255, 0.52);
+  box-shadow: 0 4px 14px rgba(10, 6, 30, 0.38);
+  color: #e4d6ff;
+  font-size: 11.5px;
+  line-height: 1.4;
+  white-space: normal;
+  word-break: break-word;
+  text-align: left;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  animation: popIn 0.2s ease-out;
+}
+
+.thought-icon {
+  margin-right: 4px;
+}
+
+/* 正式对话气泡 */
+.bubble {
+  --bubble-border: rgba(206, 173, 255, 0.58);
+  --tail-bg: rgba(38, 24, 72, 0.95);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  max-width: 320px;
+  max-height: 320px;
+  overflow: visible;
+  padding: 10px 26px 10px 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(24, 18, 54, 0.94), rgba(44, 28, 82, 0.94));
+  border: 1.5px solid var(--bubble-border);
+  box-shadow: 0 8px 22px rgba(10, 6, 30, 0.45), 0 0 14px rgba(154, 118, 255, 0.25);
+  color: #f9f6ff;
+  font-size: 12.5px;
+  line-height: 1.48;
+  text-align: left;
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+  animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: text;
+}
+
+.bubble-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-y: auto;
+  max-height: 260px;
+  user-select: text;
+}
+
+.bubble-text::-webkit-scrollbar {
+  width: 4px;
+}
+
+.bubble-text::-webkit-scrollbar-thumb {
+  background: rgba(206, 173, 255, 0.35);
+  border-radius: 99px;
+}
+
+.bubble.mood-angry {
+  --bubble-border: rgba(255, 130, 168, 0.8);
+  --tail-bg: rgba(58, 16, 50, 0.96);
+  background: linear-gradient(135deg, rgba(78, 18, 48, 0.96), rgba(46, 15, 52, 0.96));
+}
+
+.bubble.mood-gold {
+  --bubble-border: rgba(255, 214, 120, 0.82);
+  box-shadow: 0 8px 22px rgba(18, 10, 44, 0.5), 0 0 18px rgba(255, 210, 110, 0.32);
+}
+
+.bubble.mood-thinking {
+  --bubble-border: rgba(164, 200, 255, 0.72);
+  border-style: dashed;
+  color: #dbeafe;
+}
+
+.bubble-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 2px;
+}
+
+.bubble-close:hover {
+  color: #fff;
+}
+
+/* 四方向指示尾巴（通过 --tail-offset 动态定位） */
+.bubble-tail {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--tail-bg);
+  pointer-events: none;
+  border: 0 solid var(--bubble-border);
+}
+
+.bubble-root.tail-bottom .bubble-tail {
+  bottom: -6px;
+  left: clamp(14px, calc(var(--tail-offset, 50%) - var(--bubble-offset-x, 14px)), calc(100% - 14px));
+  transform: translateX(-50%) rotate(45deg);
+  border-right-width: 1.5px;
+  border-bottom-width: 1.5px;
+}
+
+.bubble-root.tail-top .bubble-tail {
+  top: -6px;
+  left: clamp(14px, calc(var(--tail-offset, 50%) - var(--bubble-offset-x, 14px)), calc(100% - 14px));
+  transform: translateX(-50%) rotate(45deg);
+  border-left-width: 1.5px;
+  border-top-width: 1.5px;
+}
+
+.bubble-root.tail-right .bubble-tail {
+  right: -6px;
+  top: clamp(14px, calc(var(--tail-offset, 50%) - var(--bubble-offset-y, 14px)), calc(100% - 14px));
+  transform: translateY(-50%) rotate(45deg);
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.bubble-root.tail-left .bubble-tail {
+  left: -6px;
+  top: clamp(14px, calc(var(--tail-offset, 50%) - var(--bubble-offset-y, 14px)), calc(100% - 14px));
+  transform: translateY(-50%) rotate(45deg);
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.bubble-actions {
+  margin-top: 7px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bubble-btn {
+  border: 1px solid rgba(255, 219, 130, 0.58);
+  background: linear-gradient(135deg, #6d4aff, #b85cff);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.bubble-btn:hover {
+  filter: brightness(1.08);
+}
+
+.bubble-btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
