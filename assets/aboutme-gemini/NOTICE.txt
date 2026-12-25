@@ -1,5 +1,24 @@
-Gemini 动作包动画素材来源于开源仓库：
-- 动画序列生成与整理：hunmer/aboutme-pets (https://github.com/hunmer/aboutme-pets)
-- 角色基础立绘来源：lokicorvus/crosspet (https://github.com/lokicorvus/crosspet)
+Gemini 120 帧猫耳娘动作包与角色形象开源溯源声明
 
-本目录内角色动作素材遵循 CC BY-NC-SA 4.0 许可协议（署名-非商业性使用-相同方式共享），仅限个人非商业使用。
+本目录（assets/aboutme-gemini/）中的头像与索引文件（avatar.webp、manifest.json、actions.json），
+以及通过 scripts/download-aboutme-core.js 与 src/main/pack-manager.js 按需拉取的透明 WebP 精灵表动画，
+均源自以下开源项目与社区设定：
+
+1. 120 帧透明 WebP 动画序列生成、转换与整理：
+   - hunmer/aboutme-pets
+   - 仓库地址：https://github.com/hunmer/aboutme-pets
+   - 在线预览：https://hunmer.github.io/aboutme-pets/
+
+2. Gemini 猫耳娘基础立绘形象来源：
+   - lokicorvus/crosspet（跨 AI 桌宠）
+   - 仓库地址：https://github.com/lokicorvus/crosspet
+
+3. 社区 AI 娘拟人化设定参考（由 crosspet 上游致谢列出）：
+   - lshhhhhhh/ai-school-op：https://github.com/lshhhhhhh/ai-school-op
+   - AwesomeHou/openpet-ai-girls：https://github.com/AwesomeHou/openpet-ai-girls
+
+许可协议：
+- 本目录内角色形象与动作素材遵循「知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）」：
+  https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans
+- 使用与再分发须保留上游项目署名、不得用于任何商业用途，基于其衍生的作品亦须以 CC BY-NC-SA 4.0 协议共享。
+- 本项目为非官方同人项目，与 Google / Gemini 官方无关。如原作者对使用方式有异议，请提 Issue 联系，将第一时间修改或下架。

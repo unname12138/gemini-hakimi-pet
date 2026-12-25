@@ -22,10 +22,24 @@ SOFTWARE.
 
 ---
 
-Third-Party Assets Notice:
-The 120-frame Gemini animated WebP spritesheets downloaded via
-`scripts/download-aboutme-core.js` (and indexed in `assets/aboutme-gemini/`)
-originate from `hunmer/aboutme-pets` (base illustrations from `lokicorvus/crosspet`)
-and are licensed under CC BY-NC-SA 4.0 (Attribution-NonCommercial-ShareAlike 4.0).
-They are intended for personal, non-commercial use only. See
-`assets/aboutme-gemini/NOTICE.txt` for details.
+Third-Party & Character Assets Notice:
+The MIT License above applies ONLY to the source code of this repository (`src/`, `scripts/`, etc.).
+
+1. 120-Frame Animated Gemini Character Pack (`assets/aboutme-gemini/` and WebP spritesheets
+   downloaded via `scripts/download-aboutme-core.js` / `src/main/pack-manager.js`):
+   - Animated spritesheets & metadata: `hunmer/aboutme-pets`
+     (https://github.com/hunmer/aboutme-pets)
+   - Base Gemini catgirl illustration: `lokicorvus/crosspet`
+     (https://github.com/lokicorvus/crosspet)
+   - Upstream community AI-girl design references credited by `crosspet`:
+     `lshhhhhhh/ai-school-op` (https://github.com/lshhhhhhh/ai-school-op) and
+     `AwesomeHou/openpet-ai-girls` (https://github.com/AwesomeHou/openpet-ai-girls)
+   - License: CC BY-NC-SA 4.0 (Attribution-NonCommercial-ShareAlike 4.0 International)
+     https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans
+   - See `assets/aboutme-gemini/NOTICE.txt` for full details.
+
+2. Supplementary Fan-Art Sprites (`assets/sprites/`):
+   - Inspired by community Gemini-chan fan designs and licensed under CC BY-NC-SA 4.0
+     for personal, non-commercial use only.
+
+This is an unofficial fan project and is not affiliated with Google LLC.
